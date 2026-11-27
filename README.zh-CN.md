@@ -10,7 +10,7 @@ Nexus 是运行在终端里的 AI 编程助手。用自然语言描述任务，�
 
 Python 3.12+ · Windows / Linux · [MIT](LICENSE)
 
-[English](README.md) / **简体中文** · [快速开始](#快速开始) · [Multi-Agent](#multi-agent) · [使用手册](docs/next/usage-guide.zh-CN.md)
+[English](README.md) / **简体中文** · [评测数据](#评测与优化数据) · [快速开始](#快速开始) · [Multi-Agent](#multi-agent) · [使用手册](docs/next/usage-guide.zh-CN.md)
 
 ---
 
@@ -24,6 +24,16 @@ Python 3.12+ · Windows / Linux · [MIT](LICENSE)
 | **接着上次继续** | 恢复历史会话；通过上下文压缩与长期记忆管理持续进行的工作。 |
 | **接入你的工具** | 选择模型，通过 MCP 连接工具，使用 Skills 提供项目工作方法。 |
 | **看清执行过程** | 查看工具结果、代理状态、会话记录和用量，按需开启运行统计与遥测。 |
+
+## 评测与优化数据
+
+Nexus 依托固定 8 题真实仓库开发回归集与独立评测框架 [AgentBenchKit](https://github.com/K529529/AgentBenchKit) 持续验证架构迭代收益，所有指标附脱敏原始数据供复核：
+
+| 评测项 | 覆盖范围 | 实测结果 | 公开证据 |
+| --- | --- | --- | --- |
+| **Prompt Cache 命中率** | FeatureBench Fast 16 题（8 仓库） | 稳定前缀分离重构后从 **69.0% 提升至 93.9%（+24.9 pp）**；8 题回归集稳定在 **92.5%–93.7%** | [详细优化报告](docs/evaluation/regression-and-cache.md) |
+| **真实仓库回归迭代** | 固定 8 题（19 轮全量回归 / 70 次运行） | 通过率从基线 **1/8（12.5%）提升至 6/8–7/8（75%–87.5%）**，单轮总耗时缩短 **~50%** | [逐轮回归 CSV](docs/evaluation/data/regression-8case-runs.csv) |
+| **外部公开基准对照** | FeatureBench Fast 16 题（8 仓库） | 在 Docker 隔离环境下与商用基线 Qoder 完成同任务集基线对照与失败轨迹 RCA | [ABK 审计报告](https://github.com/K529529/AgentBenchKit/blob/main/docs/evaluation/contamination-rca.md) |
 
 ## 快速开始
 

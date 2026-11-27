@@ -11,7 +11,7 @@ add guidance or queue what comes next.
 
 Python 3.12+ · Windows / Linux · [MIT](LICENSE)
 
-**English** / [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Multi-Agent](#multi-agent) · [User guide](docs/next/usage-guide.md)
+**English** / [简体中文](README.zh-CN.md) · [Evaluation](#evaluation) · [Quick start](#quick-start) · [Multi-Agent](#multi-agent) · [User guide](docs/next/usage-guide.md)
 
 ---
 
@@ -25,6 +25,16 @@ Python 3.12+ · Windows / Linux · [MIT](LICENSE)
 | **Pick up where you left off** | Resume saved sessions and manage ongoing work with context compaction and local memory. |
 | **Connect your tools** | Choose your models, connect MCP services and use Skills for repeatable workflows. |
 | **See what is happening** | Inspect tool results, agent status, session history and usage; enable profiling or tracing as needed. |
+
+## Evaluation
+
+Nexus is continuously validated on both a fixed 8-task real-repository regression suite and external public benchmarks via [AgentBenchKit](https://github.com/K529529/AgentBenchKit):
+
+| Metric / Benchmark | Scope | Observed Result | Public Evidence |
+| --- | --- | --- | --- |
+| **Prompt Cache Hit Rate** | FeatureBench Fast 16 tasks (8 repos) | Improved from **69.0% → 93.9% (+24.9 pp)** via stable-prefix separation; **92.5%–93.7%** on 8-task regression | [Report (zh-CN)](docs/evaluation/regression-and-cache.md) |
+| **Real-Repo Regression Suite** | 8 fixed tasks (19 full runs / 70 total runs) | Pass rate improved from **1/8 (12.5%) → 6/8–7/8 (75%–87.5%)**, end-to-end runtime reduced by **~50%** | [Regression CSV](docs/evaluation/data/regression-8case-runs.csv) |
+| **External Benchmark Baseline** | FeatureBench Fast 16 tasks (8 repos) | Paired baseline comparison & failure RCA against Qoder under isolated Docker evaluation | [ABK Audit Report](https://github.com/K529529/AgentBenchKit/blob/main/docs/evaluation/contamination-rca.md) |
 
 ## Quick start
 
